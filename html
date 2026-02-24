@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hadia Tayyab | Copywriter & Strategist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #F2EBD9;
+      --orange: #E84C1E;
+      --dark: #181818;
+      --card: #202020;
+      --muted: #888;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 999; background: var(--dark); border-radius: 100px;
+      padding: 10px 12px 10px 24px;
+      display: flex; align-items: center; gap: 32px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    }
+    .nav-logo { color: #fff; font-weight: 600; font-size: 15px; white-space: nowrap; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { background: var(--orange); color: #fff; padding: 9px 20px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { opacity: 0.85; }
+
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 140px 24px 80px;
+      position: relative;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--dark); color: rgba(255,255,255,0.7);
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; margin-bottom: 32px;
+    }
+    .hero-eyebrow span { color: var(--orange); font-weight: 600; }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 10vw, 130px);
+      line-height: 0.95; max-width: 900px; margin-bottom: 8px;
+    }
+    .hero h1 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--orange); }
+    .hero-sub { font-size: clamp(15px, 2vw, 18px); color: var(--muted); max-width: 480px; line-height: 1.7; margin: 24px auto 40px; }
+    .hero-btns { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn-main {
+      background: var(--dark); color: #fff; padding: 14px 28px;
+      border-radius: 100px; font-size: 15px; font-weight: 500;
+      text-decoration: none; display: flex; align-items: center; gap: 10px;
+    }
+    .btn-main .dot { width: 20px; height: 20px; background: var(--orange); border-radius: 50%; }
+    .btn-main:hover { background: #2a2a2a; }
+    .btn-soft { font-size: 15px; color: var(--dark); text-decoration: none; font-weight: 500; opacity: 0.6; }
+    .btn-soft:hover { opacity: 1; }
+
+    .brands { padding: 48px 24px; border-top: 1px solid rgba(0,0,0,0.08); border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .brands-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .brands-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap; }
+    .brands-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .brand-pill { background: var(--dark); color: rgba(255,255,255,0.6); padding: 7px 16px; border-radius: 100px; font-size: 13px; }
+
+    .problem { background: var(--dark); padding: 100px 24px; }
+    .problem-inner { max-width: 960px; margin: 0 auto; }
+    .section-tag { font-size: 12px; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-bottom: 20px; }
+    .problem h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 7vw, 88px); color: #fff; line-height: 0.95; margin-bottom: 20px; }
+    .problem h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--orange); }
+    .problem-lead { font-size: 17px; color: rgba(255,255,255,0.5); max-width: 560px; line-height: 1.7; margin-bottom: 64px; }
+    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; }
+    .problem-item { background: #252525; padding: 36px 32px; border-left: 3px solid transparent; transition: border-color 0.3s; }
+    .problem-item:hover { border-left-color: var(--orange); }
+    .problem-item .p-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: rgba(255,255,255,0.06); line-height: 1; margin-bottom: 12px; }
+    .problem-item h3 { font-size: 18px; color: #fff; font-weight: 600; margin-bottom: 12px; }
+    .problem-item p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.8; }
+
+    .agitate { background: var(--orange); padding: 80px 24px; text-align: center; }
+    .agitate h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 72px); color: #fff; line-height: 1; max-width: 800px; margin: 0 auto 20px; }
+    .agitate p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 540px; margin: 0 auto; line-height: 1.7; }
+
+    .future { padding: 100px 24px; }
+    .future-inner { max-width: 960px; margin: 0 auto; }
+    .future h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 7vw, 88px); line-height: 0.95; margin-bottom: 60px; }
+    .future h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--orange); }
+    .future-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+    .future-col h3 { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 20px 0; border-bottom: 2px solid; margin-bottom: 0; }
+    .future-col.without h3 { color: rgba(0,0,0,0.3); border-color: rgba(0,0,0,0.1); }
+    .future-col.with h3 { color: var(--orange); border-color: var(--orange); }
+    .future-item { padding: 24px 0; border-bottom: 1px solid rgba(0,0,0,0.08); display: flex; gap: 14px; align-items: flex-start; }
+    .future-item .icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+    .future-item p { font-size: 15px; line-height: 1.6; }
+    .future-col.without .future-item p { color: rgba(0,0,0,0.45); }
+    .future-col.with .future-item p { color: var(--dark); font-weight: 500; }
+
+    .services { background: var(--dark); padding: 100px 24px; }
+    .services-inner { max-width: 960px; margin: 0 auto; }
+    .services h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 7vw, 88px); color: #fff; line-height: 0.95; margin-bottom: 60px; }
+    .services h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--orange); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .service-item { background: #242424; padding: 36px 28px; transition: background 0.2s; }
+    .service-item:hover { background: #2c2c2c; }
+    .s-icon { font-size: 28px; margin-bottom: 20px; }
+    .service-item h3 { font-size: 18px; color: #fff; font-weight: 600; margin-bottom: 10px; }
+    .service-item p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.8; }
+
+    .results { padding: 100px 24px; }
+    .results-inner { max-width: 960px; margin: 0 auto; }
+    .results h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 7vw, 88px); line-height: 0.95; margin-bottom: 60px; }
+    .results h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--orange); }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 3px; }
+    .stat-box { background: var(--dark); color: #fff; padding: 40px 36px; flex: 1; min-width: 160px; }
+    .stat-box .big { font-family: 'Bebas Neue', sans-serif; font-size: 64px; color: var(--orange); line-height: 1; }
+    .stat-box p { font-size: 14px; color: rgba(255,255,255,0.45); margin-top: 6px; }
+    .result-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3px; }
+    .result-card { background: #F7F2E8; padding: 36px 32px; }
+    .result-card .r-tag { font-size: 11px; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+    .result-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+    .result-card p { font-size: 14px; color: #555; line-height: 1.8; }
+
+    .testimonials { background: var(--dark); padding: 100px 24px; }
+    .testimonials-inner { max-width: 960px; margin: 0 auto; }
+    .testimonials h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 7vw, 88px); color: #fff; line-height: 0.95; margin-bottom: 60px; }
+    .testimonials h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--orange); }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3px; }
+    .testi-card { background: #222; padding: 36px 32px; }
+    .testi-stars { color: var(--orange); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+    .testi-card blockquote { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 17px; color: rgba(255,255,255,0.8); line-height: 1.75; margin-bottom: 20px; }
+    .testi-author { font-size: 13px; color: rgba(255,255,255,0.35); font-weight: 500; }
+    .testi-highlight { background: var(--orange); }
+    .testi-highlight blockquote { color: #fff; }
+    .testi-highlight .testi-author { color: rgba(255,255,255,0.6); }
+    .testi-highlight .testi-stars { color: #fff; }
+
+    .why { padding: 100px 24px; }
+    .why-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .why h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 6vw, 80px); line-height: 0.95; }
+    .why h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--orange); }
+    .why-list { display: flex; flex-direction: column; }
+    .why-item { padding: 24px 0; border-bottom: 1px solid rgba(0,0,0,0.1); display: flex; gap: 16px; align-items: flex-start; }
+    .why-item .w-icon { width: 36px; height: 36px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .why-item h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .why-item p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    .cta-section { background: var(--dark); padding: 120px 24px; text-align: center; position: relative; overflow: hidden; }
+    .cta-section::before { content: 'NOW'; font-family: 'Bebas Neue', sans-serif; font-size: 300px; color: rgba(255,255,255,0.02); position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; white-space: nowrap; }
+    .cta-section h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 8vw, 100px); color: #fff; line-height: 0.95; max-width: 800px; margin: 0 auto 20px; position: relative; }
+    .cta-section h2 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--orange); }
+    .cta-section p { font-size: 17px; color: rgba(255,255,255,0.45); max-width: 480px; margin: 0 auto 48px; line-height: 1.7; position: relative; }
+    .urgency-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(232,76,30,0.15); border: 1px solid rgba(232,76,30,0.3); color: var(--orange); padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 500; margin-bottom: 32px; position: relative; }
+    .urgency-dot { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; position: relative; }
+    .cta-primary { background: var(--orange); color: #fff; padding: 16px 32px; border-radius: 100px; font-size: 16px; font-weight: 600; text-decoration: none; }
+    .cta-primary:hover { opacity: 0.85; }
+    .cta-secondary { background: rgba(255,255,255,0.07); color: #fff; padding: 16px 32px; border-radius: 100px; font-size: 16px; font-weight: 500; text-decoration: none; }
+    .cta-secondary:hover { background: rgba(255,255,255,0.12); }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; position: relative; }
+    .contact-link { display: flex; align-items: center; gap: 7px; color: rgba(255,255,255,0.4); font-size: 14px; text-decoration: none; }
+    .contact-link:hover { color: #fff; }
+
+    footer { padding: 24px; background: #111; text-align: center; }
+    footer p { font-size: 13px; color: rgba(255,255,255,0.2); }
+
+    @media (max-width: 768px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .future-cols { grid-template-columns: 1fr; }
+      .why-inner { grid-template-columns: 1fr; gap: 40px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">Hadia Tayyab</span>
+    <div class="nav-links">
+      <a href="#problem">The Problem</a>
+      <a href="#services">Services</a>
+      <a href="#results">Results</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Book Free Call</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Copywriter and Strategist <span>· 3 Years · 20+ Brands</span></div>
+    <h1>Copy That<br/><em>Sells.</em><br/>Strategy That<br/>Scales.</h1>
+    <p class="hero-sub">Your product is good. Your offer is real. The only thing standing between you and consistent revenue is the words you are using to sell it.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-main"><span class="dot"></span> Book Free Consultation Call</a>
+      <a href="#results" class="btn-soft">See results first →</a>
+    </div>
+  </section>
+
+  <section class="brands">
+    <div class="brands-inner">
+      <span class="brands-label">Brands worked with</span>
+      <div class="brands-pills">
+        <span class="brand-pill">Hollyland</span>
+        <span class="brand-pill">Xmake</span>
+        <span class="brand-pill">ELECPB</span>
+        <span class="brand-pill">iHoverboard</span>
+        <span class="brand-pill">Peptonic Labs</span>
+        <span class="brand-pill">HemiPharma</span>
+        <span class="brand-pill">Healthy 30</span>
+        <span class="brand-pill">Futuristech</span>
+        <span class="brand-pill">Riders Armor</span>
+        <span class="brand-pill">Embroprints</span>
+        <span class="brand-pill">OneClickSphere</span>
+        <span class="brand-pill">Estate Tidings</span>
+        <span class="brand-pill">HomeBelike</span>
+        <span class="brand-pill">+ more</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem" id="problem">
+    <div class="problem-inner">
+      <div class="section-tag">The Real Problem</div>
+      <h2>Your funnel is<br/><em>leaking money</em><br/>every single day.</h2>
+      <p class="problem-lead">Traffic comes in. People look around. And then they leave. Not because your product is bad. Because your words are not doing their job.</p>
+      <div class="problem-grid">
+        <div class="problem-item">
+          <div class="p-num">01</div>
+          <h3>Your copy sounds like everyone else</h3>
+          <p>When your words could belong to any competitor, your audience has zero reason to choose you. Generic copy is invisible copy.</p>
+        </div>
+        <div class="problem-item">
+          <div class="p-num">02</div>
+          <h3>You are selling features, not transformation</h3>
+          <p>People do not buy what your product does. They buy how their life changes after they use it. If your copy misses this, it misses the sale.</p>
+        </div>
+        <div class="problem-item">
+          <div class="p-num">03</div>
+          <h3>No research behind the words</h3>
+          <p>Copy written from assumptions falls flat. Your buyer has specific fears, specific language, specific objections. Miss those and you lose them.</p>
+        </div>
+        <div class="problem-item">
+          <div class="p-num">04</div>
+          <h3>Your funnel has gaps</h3>
+          <p>A great ad means nothing if the landing page drops the ball. A strong page means nothing if the emails go cold. Every piece has to work together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="agitate">
+    <h2>Every day with weak copy is a day your competitor gets the client who should have been yours.</h2>
+    <p>This is not about writing better sentences. It is about building a system that turns strangers into buyers, consistently.</p>
+  </section>
+
+  <section class="future">
+    <div class="future-inner">
+      <div class="section-tag">Your Two Paths</div>
+      <h2>What happens<br/><em>next</em> is your<br/>choice.</h2>
+      <div class="future-cols">
+        <div class="future-col without">
+          <h3>Without strong copy</h3>
+          <div class="future-item"><span class="icon">✗</span><p>You keep running ads that get clicks but no sales</p></div>
+          <div class="future-item"><span class="icon">✗</span><p>Your landing page keeps losing visitors before they book</p></div>
+          <div class="future-item"><span class="icon">✗</span><p>Your emails get sent, get ignored, get deleted</p></div>
+          <div class="future-item"><span class="icon">✗</span><p>Your competitors with weaker offers keep winning clients</p></div>
+          <div class="future-item"><span class="icon">✗</span><p>You spend more on ads trying to fix a copy problem</p></div>
+          <div class="future-item"><span class="icon">✗</span><p>Revenue stays unpredictable. Growth stays stuck.</p></div>
+        </div>
+        <div class="future-col with">
+          <h3>With the right copy</h3>
+          <div class="future-item"><span class="icon">✓</span><p>Your ads attract people who are ready to buy, not just browse</p></div>
+          <div class="future-item"><span class="icon">✓</span><p>Visitors land on your page and immediately think "this is for me"</p></div>
+          <div class="future-item"><span class="icon">✓</span><p>Your emails build trust and close sales while you sleep</p></div>
+          <div class="future-item"><span class="icon">✓</span><p>Your blog ranks on Google and brings clients without paid traffic</p></div>
+          <div class="future-item"><span class="icon">✓</span><p>Every piece of content works as a 24/7 salesperson for your brand</p></div>
+          <div class="future-item"><span class="icon">✓</span><p>Revenue becomes consistent. Growth becomes predictable.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="section-tag" style="color:var(--orange)">What I Write For You</div>
+      <h2>Every word with<br/><em>a purpose.</em></h2>
+      <div class="services-grid">
+        <div class="service-item"><div class="s-icon">🎯</div><h3>Full Sales Funnel</h3><p>Ad, landing page, lead magnet, email sequence, and sales page built as one connected system. Cold traffic in. Paying clients out.</p></div>
+        <div class="service-item"><div class="s-icon">🌐</div><h3>Website Copy</h3><p>Homepage, about, and service pages that build trust fast and guide visitors toward one action: reaching out to you.</p></div>
+        <div class="service-item"><div class="s-icon">📈</div><h3>SEO Blogs</h3><p>Research-backed articles built to rank on Google's first page and bring in qualified readers who convert into buyers.</p></div>
+        <div class="service-item"><div class="s-icon">📦</div><h3>Product Descriptions</h3><p>Descriptions built on buyer psychology. Not what your product is. What your customer's life looks like after they have it.</p></div>
+        <div class="service-item"><div class="s-icon">📣</div><h3>Ad Copy</h3><p>Facebook and Google ads with hooks that stop the scroll, angles that resonate, and CTAs that actually get clicked.</p></div>
+        <div class="service-item"><div class="s-icon">✉️</div><h3>Email Sequences</h3><p>Welcome, nurture, and sales sequences that build genuine trust and close deals without feeling pushy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="results-inner">
+      <div class="section-tag">Proof, Not Promises</div>
+      <h2>Numbers that<br/><em>actually</em><br/>happened.</h2>
+      <div class="stats-row">
+        <div class="stat-box"><div class="big">3+</div><p>Years of experience</p></div>
+        <div class="stat-box"><div class="big">20+</div><p>Brands worked with</p></div>
+        <div class="stat-box"><div class="big">28%</div><p>CTR increase for a client</p></div>
+        <div class="stat-box"><div class="big">0 to 3</div><p>Sales in one day after landing page rewrite</p></div>
+      </div>
+      <div class="result-cards">
+        <div class="result-card">
+          <div class="r-tag">Landing Page</div>
+          <h3>Zero to 3 sales in a single day</h3>
+          <p>A client with 70 visitors per week and zero conversions. After rewriting the landing page, they got 3 sales the very next week. Same traffic. Completely different words.</p>
+        </div>
+        <div class="result-card">
+          <div class="r-tag">Ad Copy</div>
+          <h3>CTR jumped 28% immediately</h3>
+          <p>One ad rewrite. One metric that changed everything. A 28% increase in click-through rate means more buyers entering the funnel without spending more on ads.</p>
+        </div>
+        <div class="result-card">
+          <div class="r-tag">SEO Blogs</div>
+          <h3>First and second page rankings, every time</h3>
+          <p>Every blog written for tech brands including Hollyland, ELECPB, and Xmake ranks on Google's first or second page, driving consistent traffic without paid spend.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="testimonials-inner">
+      <div class="section-tag" style="color:var(--orange)">What Clients Say</div>
+      <h2>Real words from<br/><em>real clients.</em></h2>
+      <div class="testi-grid">
+        <div class="testi-card testi-highlight">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"Hadia has been writing for me for almost 2 years. She is an outstanding writer who always delivers high-quality content. Her writing is engaging, informative, and well-researched. She understands her audience and knows how to connect with them. I highly recommend Hadia to anyone looking for a skilled and reliable writer."</blockquote>
+          <div class="testi-author">Health Brand Client · 2 Years</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"Hadia has been writing for our brand for two years now. Product descriptions, blogs, site content and the experience has been remarkably smooth from the start. Give her a brief, she comes back with something that actually sounds like us. Consistent, reliable, and easy to work with. That combination is harder to find than most people think."</blockquote>
+          <div class="testi-author">Riders Armor · Gear Brand</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"I looked through the article. You did a great job around research, because it sounds like my target audience."</blockquote>
+          <div class="testi-author">Client · Content Project</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"CTR increased by 28% and got 3 sales today."</blockquote>
+          <div class="testi-author">Client · Ad Copy Project</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"Visitor to booking rate increased. Last week I was getting 0 sales despite 70 visitors. This week I got 3 sales. You have done a great job."</blockquote>
+          <div class="testi-author">Client · Landing Page Project</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="why-inner">
+      <div>
+        <div class="section-tag">Why Hadia</div>
+        <h2>Research first.<br/><em>Results</em><br/>always.</h2>
+      </div>
+      <div class="why-list">
+        <div class="why-item"><div class="w-icon">🔬</div><div><h3>20-Step Research Method</h3><p>Before writing a single word, I dig into your audience's fears, language, desires, and objections. The copy comes from their mind, not mine.</p></div></div>
+        <div class="why-item"><div class="w-icon">🏆</div><div><h3>Trained by Pakistan's Number 1 Copywriter</h3><p>Mentored by Shahzad Khan who has completed 3,500+ projects. The strategy behind every piece I write is built on proven frameworks.</p></div></div>
+        <div class="why-item"><div class="w-icon">📅</div><div><h3>Deadlines Are Non-Negotiable</h3><p>You get your copy when promised. No chasing, no delays, no excuses. Every single time.</p></div></div>
+        <div class="why-item"><div class="w-icon">✏️</div><div><h3>Revisions Until It Is Right</h3><p>I do not disappear after delivery. We refine until the copy feels exactly right for your brand and converts the way it should.</p></div></div>
+        <div class="why-item"><div class="w-icon">🔄</div><div><h3>Every Client Has Come Back</h3><p>Not one client has been a one-time project. That is not luck. That is what consistent results look like over time.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="contact">
+    <div class="urgency-badge"><span class="urgency-dot"></span> Limited spots available this month</div>
+    <h2>Your next client is reading your<br/><em>copy right now.</em></h2>
+    <p>The question is whether those words are bringing them closer or pushing them away. Let us make sure it is the first one.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/YOURNUMBER" class="cta-primary">Book Free Consultation Call</a>
+      <a href="mailto:youremail@email.com" class="cta-secondary">Send Me a Message</a>
+    </div>
+    <div class="contact-row">
+      <a href="https://linkedin.com" class="contact-link">💼 LinkedIn</a>
+      <a href="https://facebook.com" class="contact-link">📘 Facebook</a>
+      <a href="https://wa.me/YOURNUMBER" class="contact-link">💬 WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Hadia Tayyab · Copywriter and Strategist · All rights reserved</p>
+  </footer>
+
+</body>
+</html>
